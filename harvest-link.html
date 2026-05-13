@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harvest Link – Book Your Dryer Slot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:      #C9891A;
+    --gold-lt:   #F0B840;
+    --green-dk:  #1B3A2D;
+    --green-md:  #2E5D42;
+    --green-lt:  #4A8C62;
+    --cream:     #FAF5E9;
+    --slate:     #2C3A47;
+    --white:     #FFFFFF;
+    --text-body: #3D3D3D;
+    --radius:    14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(27,58,45,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,137,26,0.25);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--gold-lt);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold-lt); }
+  .nav-cta {
+    background: var(--gold); color: var(--white);
+    border: none; border-radius: 8px;
+    padding: 10px 22px; font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: background .2s, transform .15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-cta:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, var(--green-dk) 0%, #0e2318 60%, #1a2e1e 100%);
+    position: relative;
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    overflow: hidden;
+  }
+
+  /* Rice field texture overlay */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,137,26,0.12) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234A8C62' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* Decorative grain stalks */
+  .hero-grain-deco {
+    position: absolute; right: 0; bottom: 0; top: 0;
+    width: 50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 700'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234A8C62' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%231B3A2D' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3C!-- rice stalks --%3E%3Cg stroke='%234A8C62' stroke-opacity='0.4' fill='none'%3E%3Cpath d='M80 700 Q85 550 75 400 Q80 300 90 200' stroke-width='2.5'/%3E%3Cpath d='M160 700 Q155 540 165 390 Q160 280 170 170' stroke-width='2'/%3E%3Cpath d='M250 700 Q260 560 245 410 Q255 310 260 200' stroke-width='3'/%3E%3Cpath d='M340 700 Q345 570 335 420 Q340 320 350 210' stroke-width='2'/%3E%3Cpath d='M430 700 Q425 555 435 405 Q428 305 438 195' stroke-width='2.5'/%3E%3Cpath d='M520 700 Q530 565 515 415 Q525 315 530 205' stroke-width='2'/%3E%3C/g%3E%3C!-- grain heads --%3E%3Cg fill='%23C9891A' fill-opacity='0.5'%3E%3Cellipse cx='90' cy='195' rx='6' ry='18'/%3E%3Cellipse cx='170' cy='165' rx='5' ry='15'/%3E%3Cellipse cx='260' cy='195' rx='7' ry='20'/%3E%3Cellipse cx='350' cy='205' rx='5' ry='16'/%3E%3Cellipse cx='438' cy='190' rx='6' ry='18'/%3E%3Cellipse cx='530' cy='200' rx='5' ry='15'/%3E%3C/g%3E%3Crect width='600' height='700' fill='url(%23g1)'/%3E%3C/svg%3E") no-repeat right bottom;
+    background-size: contain;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 620px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,137,26,0.2);
+    border: 1px solid rgba(201,137,26,0.4);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--gold-lt);
+    letter-spacing: 0.8px; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge::before { content: '🌾'; font-size: 1rem; }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 24px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  h1 em { color: var(--gold-lt); font-style: normal; }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    color: rgba(255,255,255,0.72);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 520px;
+    animation: fadeUp .7s .2s ease both;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    align-items: center;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--white);
+    border: none; border-radius: var(--radius);
+    padding: 16px 32px;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+    box-shadow: 0 4px 20px rgba(201,137,26,0.45);
+    letter-spacing: 0.2px;
+  }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 6px 28px rgba(201,137,26,0.55); }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius);
+    padding: 15px 28px;
+    font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold-lt); color: var(--gold-lt); }
+
+  .hero-sms-note {
+    margin-top: 22px;
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.5);
+    display: flex; align-items: center; gap: 7px;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .hero-sms-note::before { content: '📱'; font-size: 1rem; }
+
+  .hero-stats {
+    position: absolute; bottom: 48px; left: 5%; right: 5%;
+    display: flex; gap: 32px; flex-wrap: wrap;
+    z-index: 2;
+    animation: fadeUp .8s .5s ease both;
+  }
+  .stat-item {
+    display: flex; flex-direction: column;
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--gold-lt);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 96px 5%; }
+  .section-tag {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--green-lt);
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    color: var(--green-dk);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: #666;
+    line-height: 1.7; max-width: 560px;
+  }
+
+  /* ─── PROBLEM / SOLUTION ─── */
+  .problem-solution {
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .problem-solution::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--green-md), var(--gold));
+  }
+
+  .ps-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    margin-top: 56px;
+  }
+  .ps-card {
+    border-radius: var(--radius);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ps-card.before {
+    background: #FFF5F5;
+    border: 1.5px solid #F5CACA;
+  }
+  .ps-card.after {
+    background: linear-gradient(135deg, #EEF7F1 0%, #E6F4EB 100%);
+    border: 1.5px solid #B8DEBC;
+  }
+  .ps-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px; border-radius: 100px;
+    display: inline-block; margin-bottom: 20px;
+  }
+  .ps-card.before .ps-label { background: #FFE5E5; color: #C0392B; }
+  .ps-card.after  .ps-label { background: #C8EDD0; color: #1B7A3C; }
+
+  .ps-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .ps-card.before .ps-title { color: #8B2020; }
+  .ps-card.after  .ps-title { color: var(--green-dk); }
+
+  .ps-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .ps-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.95rem; line-height: 1.5;
+  }
+  .ps-list li .icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* ─── BENEFITS ─── */
+  .benefits { background: var(--cream); }
+  .benefits-header { margin-bottom: 56px; }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .benefit-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .benefit-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green-md), var(--gold));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .benefit-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .benefit-card:hover::before { transform: scaleX(1); }
+
+  .benefit-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--green-dk), var(--green-md));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  .benefit-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--green-dk); margin-bottom: 10px;
+  }
+  .benefit-desc { font-size: 0.93rem; color: #666; line-height: 1.65; }
+
+  /* ─── WAIT TIME CALCULATOR ─── */
+  .calculator {
+    background: linear-gradient(135deg, var(--green-dk) 0%, #0e2318 100%);
+    position: relative; overflow: hidden;
+  }
+  .calculator::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(201,137,26,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .calc-inner {
+    position: relative; z-index: 2;
+    max-width: 720px; margin: 0 auto; text-align: center;
+  }
+  .calculator h2 { color: var(--white); }
+  .calculator .section-tag { color: var(--gold-lt); }
+  .calculator .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 48px; }
+
+  .calc-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,137,26,0.3);
+    border-radius: 20px;
+    padding: 48px;
+  }
+
+  .calc-row {
+    display: flex; align-items: center; gap: 24px;
+    flex-wrap: wrap; justify-content: center;
+    margin-bottom: 36px;
+  }
+  .calc-label { color: rgba(255,255,255,0.8); font-size: 1rem; font-weight: 500; }
+
+  .calc-input-wrap {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(201,137,26,0.4);
+    border-radius: 12px;
+    padding: 10px 18px;
+  }
+  .calc-input-wrap input {
+    background: transparent; border: none; outline: none;
+    color: var(--gold-lt); font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    width: 70px; text-align: center;
+  }
+  .calc-input-wrap span { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+
+  .calc-btn {
+    background: var(--gold); color: var(--white);
+    border: none; border-radius: 12px;
+    padding: 14px 32px; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+  }
+  .calc-btn:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+  .calc-result {
+    display: none;
+    background: rgba(74,140,98,0.2);
+    border: 1.5px solid rgba(74,140,98,0.5);
+    border-radius: 14px;
+    padding: 28px 32px;
+    text-align: left;
+  }
+  .calc-result.show { display: block; animation: fadeUp .4s ease; }
+
+  .calc-result-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    margin-bottom: 20px;
+  }
+  .calc-result-item { text-align: center; }
+  .calc-result-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900; line-height: 1;
+  }
+  .calc-result-item.bad .calc-result-num { color: #F98B8B; }
+  .calc-result-item.good .calc-result-num { color: var(--gold-lt); }
+  .calc-result-label { font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-top: 6px; }
+
+  .calc-savings {
+    text-align: center;
+    color: #6EDB96;
+    font-size: 1rem; font-weight: 600;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-it-works { background: var(--white); }
+  .steps-container {
+    display: flex; gap: 0;
+    margin-top: 56px;
+    position: relative;
+  }
+  .steps-container::before {
+    content: '';
+    position: absolute; top: 36px; left: calc(16.66% + 36px); right: calc(16.66% + 36px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--green-lt), var(--gold));
+    z-index: 0;
+  }
+  .step {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--green-dk), var(--green-md));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; color: var(--gold-lt);
+    margin-bottom: 24px;
+    border: 4px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--green-lt);
+    position: relative;
+  }
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--green-dk); margin-bottom: 10px;
+  }
+  .step-desc { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+  /* ─── PARTNER CTA ─── */
+  .partner {
+    background: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .partner-inner {
+    background: linear-gradient(135deg, var(--green-dk) 0%, #1a4030 100%);
+    border-radius: 24px;
+    padding: 72px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 48px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .partner-inner::before {
+    content: '🏭';
+    position: absolute; right: 48px; bottom: -20px;
+    font-size: 9rem; opacity: 0.08;
+    user-select: none; pointer-events: none;
+  }
+
+  .partner-tag {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold-lt);
+    margin-bottom: 12px;
+  }
+  .partner h2 { color: var(--white); }
+  .partner p {
+    color: rgba(255,255,255,0.68);
+    font-size: 1rem; line-height: 1.7; max-width: 480px;
+    margin-top: 14px;
+  }
+  .partner-perks {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-top: 24px;
+  }
+  .partner-perk {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.92rem; color: rgba(255,255,255,0.8);
+  }
+  .partner-perk::before { content: '✓'; color: var(--gold-lt); font-weight: 700; }
+
+  .partner-action { flex-shrink: 0; }
+  .btn-partner {
+    background: var(--gold); color: var(--white);
+    border: none; border-radius: var(--radius);
+    padding: 18px 36px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all .2s; white-space: nowrap;
+    box-shadow: 0 6px 24px rgba(201,137,26,0.4);
+    display: block; margin-bottom: 12px;
+  }
+  .btn-partner:hover { background: var(--gold-lt); transform: translateY(-2px); }
+  .partner-note {
+    color: rgba(255,255,255,0.4); font-size: 0.78rem; text-align: center;
+  }
+
+  /* ─── TESTIMONIAL ─── */
+  .testimonials { background: var(--white); padding: 80px 5%; }
+  .test-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 48px;
+  }
+  .test-card {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 32px;
+    border: 1px solid rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .test-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; line-height: 0.8;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute; top: 20px; left: 24px;
+  }
+  .test-quote {
+    font-size: 0.95rem; line-height: 1.65;
+    color: var(--text-body);
+    margin-bottom: 20px;
+    padding-top: 16px;
+    position: relative; z-index: 1;
+  }
+  .test-author { display: flex; align-items: center; gap: 12px; }
+  .test-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-md), var(--green-lt));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .test-name { font-weight: 600; font-size: 0.9rem; color: var(--green-dk); }
+  .test-loc { font-size: 0.78rem; color: #888; margin-top: 2px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--green-dk);
+    color: rgba(255,255,255,0.7);
+    padding: 64px 5% 32px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .nav-logo { font-size: 1.8rem; display: block; margin-bottom: 14px; }
+  .footer-tagline { font-size: 0.9rem; line-height: 1.6; max-width: 260px; }
+  .footer-sms-box {
+    margin-top: 20px;
+    background: rgba(201,137,26,0.15);
+    border: 1px solid rgba(201,137,26,0.3);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.82rem;
+    color: var(--gold-lt);
+    line-height: 1.5;
+  }
+
+  .footer-col h4 {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gold-lt);
+    margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.6); text-decoration: none;
+    font-size: 0.9rem; transition: color .2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold-lt); }
+
+  .footer-bottom {
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+    font-size: 0.8rem;
+  }
+  .footer-copy { color: rgba(255,255,255,0.35); }
+  .footer-badges { display: flex; gap: 12px; }
+  .footer-badge {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 0.75rem; color: rgba(255,255,255,0.45);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 960px) {
+    .ps-grid,
+    .benefits-grid,
+    .test-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .partner-inner { grid-template-columns: 1fr; padding: 48px; }
+    .steps-container::before { display: none; }
+    .steps-container { flex-direction: column; gap: 32px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .ps-grid,
+    .benefits-grid,
+    .test-grid,
+    .footer-top { grid-template-columns: 1fr; }
+    .calc-result-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 20px; }
+    .partner-inner { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">Harvest<span>Link</span></div>
+  <ul class="nav-links">
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#partner">For Mills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('hero-cta').scrollIntoView({behavior:'smooth'})">Check Availability</button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero-cta">
+  <div class="hero-grain-deco"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Rice Drying Platform — Philippines</div>
+    <h1>Don't let your<br><em>hard work</em><br>go to waste.</h1>
+    <p class="hero-sub">Harvest Link connects you to local drying facilities. Book your slot in seconds, skip the long lines at the mill, and protect your grain from spoilage.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">📅 Check Dryer Availability</button>
+      <button class="btn-ghost">See How It Works →</button>
+    </div>
+    <p class="hero-sms-note">No smartphone? No problem. Book via SMS or our mobile-friendly site.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">0 hrs</span>
+      <span class="stat-label">Average wait time with Harvest Link</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">340+</span>
+      <span class="stat-label">Partner mills nationwide</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">12,000+</span>
+      <span class="stat-label">Farmers served this season</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROBLEM / SOLUTION ─── -->
+<section class="problem-solution reveal">
+  <p class="section-tag">The Old Way vs. The Harvest Link Way</p>
+  <h2>End the waiting.<br>Protect your harvest.</h2>
+  <p class="section-sub">Every hour your rice sits unharvested or undried, you risk spoilage. We've built a smarter system.</p>
+
+  <div class="ps-grid">
+    <div class="ps-card before">
+      <span class="ps-label">❌ Without Harvest Link</span>
+      <p class="ps-title">First-Come, First-Served Chaos</p>
+      <ul class="ps-list">
+        <li><span class="icon">⏰</span> Wake up at 3 AM just to queue at the mill</li>
+        <li><span class="icon">🌧️</span> Rice gets wet while you're stuck waiting</li>
+        <li><span class="icon">📉</span> Grain quality drops — you earn less per kilo</li>
+        <li><span class="icon">😤</span> Day wasted standing in line, not on your farm</li>
+        <li><span class="icon">🔄</span> No guarantee you'll even get a slot that day</li>
+      </ul>
+    </div>
+    <div class="ps-card after">
+      <span class="ps-label">✅ With Harvest Link</span>
+      <p class="ps-title">Your Organized Drying Schedule</p>
+      <ul class="ps-list">
+        <li><span class="icon">📲</span> Book your slot days in advance — from your phone or via SMS</li>
+        <li><span class="icon">🕐</span> Arrive at your scheduled time — no waiting</li>
+        <li><span class="icon">⭐</span> Dry promptly and protect your premium grain quality</li>
+        <li><span class="icon">🌤️</span> Weather alerts tell you when to book early</li>
+        <li><span class="icon">✔️</span> Guaranteed slot — your time is yours again</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BENEFITS ─── -->
+<section class="benefits" id="benefits">
+  <div class="benefits-header reveal">
+    <p class="section-tag">Why Farmers Choose Harvest Link</p>
+    <h2>Everything you need,<br>nothing you don't.</h2>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <div class="benefit-icon">📅</div>
+      <p class="benefit-title">Advanced Booking</p>
+      <p class="benefit-desc">Schedule your drying time before you even start harvesting. Plan your entire harvest week with a clear, confirmed drying slot locked in — no surprises.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon">🛡️</div>
+      <p class="benefit-title">Loss Prevention</p>
+      <p class="benefit-desc">Timely drying ensures your rice stays at premium quality. Every hour counts after harvest — a confirmed slot means you get to the dryer when it matters most.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon">⛈️</div>
+      <p class="benefit-title">Weather Alerts</p>
+      <p class="benefit-desc">Get SMS reminders to book your slot when rain is forecasted in your area. Our system monitors local weather so you can act before the storm hits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WAIT TIME CALCULATOR ─── -->
+<section class="calculator" id="calculator">
+  <div class="calc-inner">
+    <p class="section-tag reveal">Time Savings Calculator</p>
+    <h2 class="reveal" style="color:var(--white)">How much time are you losing?</h2>
+    <p class="section-sub reveal">Enter how long you typically wait at the mill each harvest cycle. See what Harvest Link saves you.</p>
+
+    <div class="calc-card reveal">
+      <div class="calc-row">
+        <span class="calc-label">I usually wait</span>
+        <div class="calc-input-wrap">
+          <input type="number" id="waitInput" value="4" min="1" max="24">
+          <span>hrs / visit</span>
+        </div>
+        <span class="calc-label">at the mill</span>
+        <button class="calc-btn" onclick="calcSavings()">Calculate →</button>
+      </div>
+
+      <div class="calc-result" id="calcResult">
+        <div class="calc-result-grid">
+          <div class="calc-result-item bad">
+            <div class="calc-result-num" id="resOld">—</div>
+            <div class="calc-result-label">Hours lost this season (10 visits)</div>
+          </div>
+          <div class="calc-result-item good">
+            <div class="calc-result-num">0 hrs</div>
+            <div class="calc-result-label">Wait time with Harvest Link</div>
+          </div>
+        </div>
+        <p class="calc-savings" id="calcSavingsText">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section class="how-it-works" id="how-it-works">
+  <p class="section-tag reveal">Simple. Fast. Reliable.</p>
+  <h2 class="reveal">3 steps to protect<br>your harvest.</h2>
+
+  <div class="steps-container">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <p class="step-title">Find Your Mill</p>
+      <p class="step-desc">Choose a participating drying facility in your area. See real-time availability and ratings from fellow farmers near you.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <p class="step-title">Pick Your Slot</p>
+      <p class="step-desc">Select a date and time that fits your harvest plan. Book days in advance so your schedule is set before you start cutting.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <p class="step-title">Arrive & Dry</p>
+      <p class="step-desc">Show up at your confirmed time and dry your rice immediately — no queuing, no waiting. Your slot is held for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testimonials" id="testimonials">
+  <p class="section-tag reveal">Farmer Stories</p>
+  <h2 class="reveal">Real farmers.<br>Real results.</h2>
+
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <p class="test-quote">Before Harvest Link, I lost almost ₱4,000 worth of palay one season because I couldn't get a dryer slot. Now I book two days before harvest. Never lost a kilo since.</p>
+      <div class="test-author">
+        <div class="test-avatar">👨‍🌾</div>
+        <div>
+          <p class="test-name">Rodrigo M.</p>
+          <p class="test-loc">Nueva Ecija, Central Luzon</p>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <p class="test-quote">The SMS weather alert saved me last month. I got a message warning about rains, booked immediately, and got my rice dried while my neighbors were scrambling in the queue.</p>
+      <div class="test-author">
+        <div class="test-avatar">👩‍🌾</div>
+        <div>
+          <p class="test-name">Lorna C.</p>
+          <p class="test-loc">Isabela, Cagayan Valley</p>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <p class="test-quote">I don't even have a smartphone. I book my slots using the SMS system. It's easy — just text the code and you're confirmed. My son helped me set it up once. Simple lang.</p>
+      <div class="test-author">
+        <div class="test-avatar">👴</div>
+        <div>
+          <p class="test-name">Ernesto P.</p>
+          <p class="test-loc">Iloilo, Western Visayas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PARTNER CTA ─── -->
+<section class="partner" id="partner">
+  <div class="partner-inner reveal">
+    <div>
+      <p class="partner-tag">For Mill Operators</p>
+      <h2 style="color:var(--white)">Partner with<br>Harvest Link.</h2>
+      <p>Stop managing chaotic walk-in queues. Join our network and take control of your drying schedule — serve more farmers, reduce conflict, and grow your mill's revenue.</p>
+      <div class="partner-perks">
+        <div class="partner-perk">Dashboard to manage all bookings in one place</div>
+        <div class="partner-perk">Automated SMS confirmations sent to farmers</div>
+        <div class="partner-perk">Forecast demand and plan staffing in advance</div>
+        <div class="partner-perk">Increased utilization — no more empty slots</div>
+      </div>
+    </div>
+    <div class="partner-action">
+      <button class="btn-partner">Apply as Partner Mill →</button>
+      <p class="partner-note">Free to join. Setup support included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer id="contact">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="nav-logo">Harvest<span>Link</span></span>
+      <p class="footer-tagline">Connecting smallholder rice farmers to local drying facilities — so no harvest goes to waste.</p>
+      <div class="footer-sms-box">
+        📱 <strong>No smartphone?</strong> Book by SMS:<br>
+        Text <strong>BOOK [mill code]</strong> to <strong>0917-HARVEST</strong>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Farmers</h4>
+      <ul>
+        <li><a href="#">Farmer Support</a></li>
+        <li><a href="#">SMS Booking Guide</a></li>
+        <li><a href="#">Find a Mill</a></li>
+        <li><a href="#">Weather Alerts</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Mill Operators</h4>
+      <ul>
+        <li><a href="#">Partner Mills</a></li>
+        <li><a href="#">Apply to Partner</a></li>
+        <li><a href="#">Mill Dashboard Login</a></li>
+        <li><a href="#">Operator Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Contact Our Field Team</a></li>
+        <li><a href="#">Report an Issue</a></li>
+        <li><a href="#">Training & Onboarding</a></li>
+        <li><a href="#">Media & Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Harvest Link. Built for Filipino rice farmers.</p>
+    <div class="footer-badges">
+      <span class="footer-badge">🔒 Secure Booking</span>
+      <span class="footer-badge">📡 SMS Ready</span>
+      <span class="footer-badge">🇵🇭 Philippines</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── Scroll Reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── Calculator
+  function calcSavings() {
+    const hrs = parseFloat(document.getElementById('waitInput').value) || 4;
+    const visits = 10;
+    const totalOld = hrs * visits;
+
+    document.getElementById('resOld').textContent = totalOld + ' hrs';
+
+    const days = Math.floor(totalOld / 8);
+    const remaining = totalOld % 8;
+    let savingsText = '';
+
+    if (days > 0) {
+      savingsText = `That's ${days} full working day${days > 1 ? 's' : ''} lost per season just waiting in line. `;
+    } else {
+      savingsText = `That's ${totalOld} hours per season spent just waiting. `;
+    }
+    savingsText += `With Harvest Link, you get all of that time back.`;
+
+    document.getElementById('calcSavingsText').textContent = '🎉 ' + savingsText;
+    const res = document.getElementById('calcResult');
+    res.classList.add('show');
+  }
+
+  // Auto-calculate on load
+  calcSavings();
+</script>
+</body>
+</html>
